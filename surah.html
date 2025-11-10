@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surah Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📖 Quran Journal</h1>
+    <div class="nav-buttons">
+      <button id="back" class="nav-btn">← Surah List</button>
+      <button id="dashboard" class="nav-btn">📊 Dashboard</button>
+    </div>
+  </header>
+
+  <main class="surah-page container">
+    <h2 id="surah-title" class="surah-title"></h2>
+
+    <section id="ayah-list" class="ayah-list"></section>
+
+    <section id="progress-container" class="progress-wrapper">
+      <p id="progress-text" class="progress-label"></p>
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+    </section>
+
+    <section class="journal-section">
+      <h3>✍️ Reflection Journal</h3>
+      <textarea id="notes" placeholder="Write your reflection..."></textarea>
+      <div class="journal-inputs">
+        <label for="completed">Ayahs Completed:</label>
+        <input type="number" id="completed" min="0">
+      </div>
+      <button id="save" class="save-btn">💾 Save Reflection</button>
+    </section>
+  </main>
+
+  <footer>✨ Quran Journal — Reflect. Learn. Grow. ✨</footer>
+  <script type="module" src="surah.js"></script>
+</body>
+</html>

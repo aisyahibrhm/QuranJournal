@@ -1,0 +1,1354 @@
+/* Global */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  background: #fef9f4;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: #fff;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header h1 { font-size: 28px; flex: 1 1 100%; }
+header input#search, header select#sort-surah {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+header input#search:focus, header select#sort-surah:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(92,60,146,0.5);
+}
+
+/* Surah List */
+main#surah-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 30px;
+}
+
+.surah-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px;
+  width: 240px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.surah-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.surah-card h2 { font-size: 20px; color: #5c3c92; margin-bottom: 8px; }
+.surah-card p { font-size: 14px; margin: 4px 0; }
+.surah-card button {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fbb034;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.surah-card button:hover { background: #f7941d; }
+
+/* Journal Page */
+main.journal-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+}
+#journal-form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  width: 600px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+#journal-form label { display: block; margin-top: 12px; font-weight: bold; color: #5c3c92; }
+#journal-form input, #journal-form textarea {
+  width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc;
+}
+#journal-form button {
+  margin-top: 15px; padding: 10px 20px; border: none;
+  border-radius: 8px; background: #5c3c92; color: white;
+  font-weight: bold; cursor: pointer; transition: background 0.2s;
+}
+#journal-form button:hover { background: #45297a; }
+
+#entries-list { list-style: none; padding: 0; width: 600px; }
+#entries-list li {
+  background: #fff; margin: 12px 0; padding: 15px; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08); position: relative;
+}
+.entry-btns {
+  position: absolute; top: 10px; right: 10px; display: flex; gap: 5px;
+}
+.entry-btns button {
+  padding: 5px 8px; border-radius: 5px; border: none;
+  cursor: pointer; font-size: 12px; font-weight: bold;
+  transition: opacity 0.2s;
+}
+.entry-btns button:hover { opacity: 0.8; }
+.entry-btns button.edit { background: #f0ad4e; color: white; }
+.entry-btns button.delete { background: #d9534f; color: white; }
+.entry-btns button.favorite { background: #5c3c92; color: white; }
+
+/* Audio button */
+.audio-btn { margin-top: 8px; background: #34c759; color: white; border-radius: 6px; padding: 5px 10px; border: none; cursor: pointer; font-size: 12px; }
+
+/* Progress */
+#progress { width: 600px; text-align: center; margin: 10px auto 20px auto; }
+#progress-bar { width: 100%; height: 20px; border-radius: 10px; overflow: hidden; }
+#progress-percent { font-weight: bold; color: #5c3c92; }
+
+/* Footer */
+footer { text-align: center; padding: 15px; background: #fef9f4; color: #555; font-size: 14px; box-shadow: 0 -2px 6px rgba(0,0,0,0.05); }
+
+/* Welcome Page */
+#welcome-page {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; height: 100vh;
+  background: linear-gradient(-45deg, #5c3c92, #fbb034, #f7971e, #f6e27f);
+  background-size: 400% 400%; animation: gradient 15s ease infinite;
+  color: white; text-align: center;
+}
+#welcome-page h1 { font-family: 'Cursive', sans-serif; font-size: 60px; margin-bottom: 15px; }
+#welcome-page button {
+  padding: 15px 30px; font-size: 20px; font-weight: bold;
+  border-radius: 12px; border: none; cursor: pointer;
+  color: white; background: #fbb034;
+  box-shadow: 0 0 20px #fbb034;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  0% { box-shadow: 0 0 10px #fbb034; }
+  100% { box-shadow: 0 0 40px #fbb034; }
+}
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ayah Card */
+.ayah-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+.ayah-card:hover { transform: translateY(-3px); }
+
+.ayah-text {
+  font-size: 18px;
+  color: #5c3c92;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.ayah-translation {
+  font-size: 15px;
+  color: #333;
+  font-style: italic;
+}
+
+.audio-btn {
+  margin-top: 10px;
+  background: #34c759;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.audio-btn:hover { opacity: 0.85; transform: scale(1.05); }
+
+#progress {
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+}
+
+#progress-bar {
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 20px;
+  margin-top: 5px;
+}
+#progress-fill {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease-in-out;
+}
+
+.reflection-card {
+    background: #fff;
+    margin: 12px 0;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+header button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #5c3c92;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+header button:hover { background: #45297a; }
+
+#journal-list li {
+    background: #fff;
+    margin: 12px 0;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* SURAH PAGE FIXES */
+.surah-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 25px 80px;
+}
+
+.surah-title {
+  text-align: center;
+  color: #5c3c92;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.ayah-list {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.ayah-list::-webkit-scrollbar {
+  width: 8px;
+}
+.ayah-list::-webkit-scrollbar-thumb {
+  background: #d1c4e9;
+  border-radius: 5px;
+}
+
+/* Journal Section */
+.journal-section {
+  background: #fff;
+  border-radius: 15px;
+  margin-top: 40px;
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.journal-section h2 {
+  color: #5c3c92;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.journal-section textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.journal-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.journal-inputs label {
+  font-weight: bold;
+  color: #5c3c92;
+}
+
+.journal-inputs input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.save-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Progress section fix */
+.progress-wrapper {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.progress-label {
+  font-weight: bold;
+  color: #5c3c92;
+  margin-bottom: 8px;
+}
+
+#progress-bar {
+  background: #eee;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+#progress {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease-in-out;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+header .btn {
+  background: white;
+  color: #5c3c92;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+header .btn:hover {
+  background: #fbb034;
+  color: white;
+}
+
+/* SURAH PAGE */
+.surah-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px 80px;
+}
+
+.surah-title {
+  text-align: center;
+  color: #5c3c92;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.ayah-list {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.ayah-list p {
+  margin-bottom: 10px;
+}
+
+.ayah-list strong {
+  color: #5c3c92;
+}
+
+/* PROGRESS */
+.progress-wrapper {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.progress-label {
+  font-weight: bold;
+  color: #5c3c92;
+  margin-bottom: 8px;
+}
+
+#progress-bar {
+  background: #eee;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+#progress {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease-in-out;
+}
+
+/* JOURNAL SECTION */
+.journal-section {
+  background: #fff;
+  border-radius: 15px;
+  margin-top: 40px;
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.journal-section h3 {
+  color: #5c3c92;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.journal-section textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.journal-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.journal-inputs label {
+  font-weight: bold;
+  color: #5c3c92;
+}
+
+.journal-inputs input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.save-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #fef9f4;
+  color: #555;
+  font-size: 14px;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+}
+
+/* renderer/style.css - unified theme */
+
+/* Reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Global */
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f3fb;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* Header (global) */
+header {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(92,60,146,0.12);
+  margin: 12px;
+}
+header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+header input#search {
+  width: 340px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+header .nav-buttons { display: flex; gap: 10px; align-items:center; }
+header .nav-btn {
+  background: white;
+  color: #5c3c92;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+header .nav-btn:hover { background: #fbb034; color: white; transform: translateY(-2px); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #666;
+  font-size: 13px;
+  margin: 24px;
+}
+
+/* Surah list grid */
+#surah-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 18px;
+}
+
+/* card */
+.surah-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+  cursor: pointer;
+}
+.surah-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(37,31,63,0.09);
+}
+.surah-card h2 {
+  color: #41246f;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.surah-card p { color: #444; font-size: 13px; margin: 6px 0; }
+
+/* Surah details page */
+.surah-page {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 18px;
+}
+.surah-title {
+  text-align: center;
+  color: #41246f;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Ayah list styling */
+.ayah-list {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.06);
+  max-height: 420px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+}
+.ayah-card {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #fff;
+  transition: background .12s;
+}
+.ayah-card:hover { background: #fbfbff; }
+.ayah-text {
+  font-weight: 600;
+  color: #2b1c55;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.ayah-translation {
+  color: #333;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.audio-btn {
+  background: #34c759;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.audio-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+
+/* Progress */
+.progress-wrapper {
+  margin: 12px 0 24px;
+  text-align: center;
+}
+.progress-label {
+  color: #41246f;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+#progress-bar {
+  height: 18px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  transition: width .3s ease;
+}
+
+/* Journal section */
+.journal-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.05);
+  margin-bottom: 28px;
+}
+.journal-section h3 { color: #41246f; text-align:center; margin-bottom:10px; }
+.journal-section textarea {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.journal-inputs {
+  display: flex;
+  gap: 12px;
+  align-items:center;
+  margin-bottom: 12px;
+}
+.journal-inputs label { font-weight: 700; color: #41246f; min-width:130px; }
+.journal-inputs input {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #ddd; width: 120px;
+}
+.save-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Dashboard */
+.reflection-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.05);
+  margin-bottom: 14px;
+}
+.reflection-card h3 { color: #41246f; margin-bottom: 6px; }
+.reflection-card p { color: #333; margin: 4px 0; }
+
+/* Small screens */
+@media (max-width: 700px) {
+  header input#search { width: 150px; }
+  .journal-inputs { flex-direction: column; align-items: stretch; }
+  .journal-inputs label { min-width: auto; }
+}
+
+/* renderer/style.css - unified theme */
+
+/* Reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Global */
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f3fb;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* Header (global) */
+header {
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(92,60,146,0.12);
+  margin: 12px;
+}
+header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+header input#search {
+  width: 340px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+header .nav-buttons { display: flex; gap: 10px; align-items:center; }
+header .nav-btn {
+  background: white;
+  color: #5c3c92;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+header .nav-btn:hover { background: #fbb034; color: white; transform: translateY(-2px); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #666;
+  font-size: 13px;
+  margin: 24px;
+}
+
+/* Surah list grid */
+#surah-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 18px;
+}
+
+/* card */
+.surah-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+  cursor: pointer;
+}
+.surah-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(37,31,63,0.09);
+}
+.surah-card h2 {
+  color: #41246f;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.surah-card p { color: #444; font-size: 13px; margin: 6px 0; }
+
+/* Surah details page */
+.surah-page {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 18px;
+}
+.surah-title {
+  text-align: center;
+  color: #41246f;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Ayah list styling */
+.ayah-list {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.06);
+  max-height: 420px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+}
+.ayah-card {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #fff;
+  transition: background .12s;
+}
+.ayah-card:hover { background: #fbfbff; }
+.ayah-text {
+  font-weight: 600;
+  color: #2b1c55;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.ayah-translation {
+  color: #333;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.audio-btn {
+  background: #34c759;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.audio-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+
+/* Progress */
+.progress-wrapper {
+  margin: 12px 0 24px;
+  text-align: center;
+}
+.progress-label {
+  color: #41246f;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+#progress-bar {
+  height: 18px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  transition: width .3s ease;
+}
+
+/* Journal section */
+.journal-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.05);
+  margin-bottom: 28px;
+}
+.journal-section h3 { color: #41246f; text-align:center; margin-bottom:10px; }
+.journal-section textarea {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.journal-inputs {
+  display: flex;
+  gap: 12px;
+  align-items:center;
+  margin-bottom: 12px;
+}
+.journal-inputs label { font-weight: 700; color: #41246f; min-width:130px; }
+.journal-inputs input {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #ddd; width: 120px;
+}
+.save-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Dashboard */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.05);
+  text-align: left;
+  transition: transform .15s ease;
+}
+.card:hover { transform: translateY(-6px); }
+.card h3 { margin-bottom: 8px; color: #41246f; }
+.card p { color: #333; font-size: 14px; }
+
+/* Recent reflections */
+.recent-list { margin-top: 12px; display: grid; gap: 12px; }
+
+/* Reflection card */
+.reflection-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(37,31,63,0.05);
+  margin-bottom: 14px;
+}
+.reflection-card h3 { color: #41246f; margin-bottom: 6px; }
+.reflection-card p { color: #333; margin: 4px 0; }
+.reflection-actions { display:flex; gap:8px; margin-top:8px; }
+
+/* small screens */
+@media (max-width: 700px) {
+  header input#search { width: 150px; }
+  .journal-inputs { flex-direction: column; align-items: stretch; }
+  .journal-inputs label { min-width: auto; }
+}
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(90deg, #fbb034, #f7941d);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dashboard & Journal Buttons Fix */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Save / Action Buttons Gold Theme */
+button.save, button.action {
+  background: linear-gradient(90deg, #fbb034, #f7941d);
+  color: white;
+  box-shadow: 0 0 12px #fbb034;
+}
+
+button.save:hover, button.action:hover {
+  background: linear-gradient(90deg, #f7941d, #fbb034);
+}
+
+/* ======================= */
+/* Global Styles */
+/* ======================= */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  background: #fef9f4;
+  color: #333;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; }
+
+/* ======================= */
+/* Header / Navigation */
+/* ======================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #5c3c92, #fbb034);
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header h1 { font-size: 28px; }
+header button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #5c3c92;
+  color: white;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+header button:hover { background: #45297a; }
+
+/* ======================= */
+/* Welcome Page */
+/* ======================= */
+.welcome {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(-45deg, #5c3c92, #fbb034, #f7971e, #f6e27f);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  text-align: center;
+  color: white;
+}
+.welcome-box h1 { font-size: 60px; margin-bottom: 15px; font-family: 'Cursive', sans-serif; }
+.welcome-box button {
+  padding: 15px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 12px;
+  border: none;
+  background: #fbb034;
+  box-shadow: 0 0 20px #fbb034;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow { 0% { box-shadow: 0 0 10px #fbb034; } 100% { box-shadow: 0 0 40px #fbb034; } }
+@keyframes gradient { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+
+/* ======================= */
+/* Containers & Grid */
+/* ======================= */
+.container, main, .dashboard-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* ======================= */
+/* Surah / Dashboard Cards */
+/* ======================= */
+.surah-card, .dashboard-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  width: 240px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.surah-card:hover, .dashboard-card:hover { transform: translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+.surah-card h2, .dashboard-card h3 { color: #5c3c92; margin-bottom: 5px; }
+.surah-card p, .dashboard-card p { margin: 4px 0; font-size: 14px; }
+
+/* ======================= */
+/* Progress Bars */
+/* ======================= */
+.progress-bar, #progress-bar {
+  background: #ddd;
+  height: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+.progress-fill, #progress {
+  height: 100%;
+  background: gold;
+  width: 0%;
+  transition: width 0.3s ease-in-out;
+}
+
+/* ======================= */
+/* Ayah Card */
+/* ======================= */
+.ayah-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+.ayah-card:hover { transform: translateY(-3px); }
+.ayah-text { font-size: 18px; color: #5c3c92; font-weight: bold; margin-bottom: 8px; }
+.ayah-translation { font-size: 15px; color: #333; font-style: italic; }
+
+/* ======================= */
+/* Audio Button */
+.audio-btn {
+  margin-top: 10px;
+  background: #34c759;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.audio-btn:hover { opacity: 0.85; transform: scale(1.05); }
+
+/* ======================= */
+/* Journal Section */
+.journal-section, #journal-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-top: 20px;
+}
+.journal-section h2 { margin-bottom: 10px; color: #5c3c92; }
+.journal-section textarea, .journal-section input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.journal-section button, #journal-form button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: rgb(250, 221, 60);
+  color: white;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.journal-section button:hover, #journal-form button:hover { background: #fbb034; }
+
+/* ======================= */
+/* Reflections / Cards */
+.reflection-card {
+  background: #fff3e0;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.reflection-card:hover { transform: translateY(-2px); }
+.reflection-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.nav-btn { padding: 5px 10px; border-radius: 6px; border: none; font-size: 12px; font-weight: bold; color: white; cursor: pointer; }
+.nav-btn.edit { background: #f0ad4e; }
+.nav-btn.delete { background: #d9534f; }
+
+/* ======================= */
+/* Toast Messages */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+.toast {
+  background: #5c3c92;
+  color: white;
+  padding: 10px 18px;
+  margin-top: 8px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ======================= */
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #fef9f4;
+  color: #555;
+  font-size: 14px;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+}
+
+.dashboard-container {
+  padding: 20px;
+}
+.dashboard-card {
+  background: #fdf6e3;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+.dashboard-card:hover { transform: translateY(-3px); }
+.progress-bar {
+  background: #ddd;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: gold;
+  width: 0%;
+}
+
+.reflection-card {
+  background: #fff3e0;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.reflection-card:hover { transform: translateY(-2px); }
+
+/* Toast Notification */
+.toast {
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #5c3c92;
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  padding: 12px;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: visibility 0s, opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+}

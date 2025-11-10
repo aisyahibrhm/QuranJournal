@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Progress Summary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📊 Progress Dashboard</h1>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="location.href='index.html'">Surah List</button>
+      <button class="nav-btn" onclick="location.href='welcome.html'">Home</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" id="cards"></section>
+
+    <h2 style="margin-top:8px;color:#41246f">Recent Reflections</h2>
+    <div id="recent" class="recent-list"></div>
+
+    <div style="margin-top:18px;text-align:right;">
+      <button class="nav-btn" onclick="location.href='journal.html'">View All Reflections</button>
+    </div>
+  </main>
+
+  <footer>© Quran Journal</footer>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

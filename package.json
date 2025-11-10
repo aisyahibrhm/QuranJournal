@@ -1,0 +1,16 @@
+{
+  "name": "proj-oopquranjournal",
+  "version": "1.0.0",
+  "description": "Quran Journal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packages . Quran Journal --platform=win32 --arch=x64 --overwrite"
+  },
+  "keywords": [],
+  "author": "aisyahibrhm",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.1.1"
+  }
+}
